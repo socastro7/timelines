@@ -1,0 +1,124 @@
+{
+  "order": 3,
+  "kinds": {
+    "math": {
+      "label": "mathematics",
+      "color": "#b8860b"
+    },
+    "physics": {
+      "label": "physics, earth and sky",
+      "color": "#0a6cff"
+    },
+    "matter": {
+      "label": "chemistry and matter",
+      "color": "#c2410c"
+    },
+    "life": {
+      "label": "life and medicine",
+      "color": "#00866b"
+    },
+    "tech": {
+      "label": "machines and information",
+      "color": "#5b3df5"
+    }
+  },
+  "eras": [
+    {
+      "id": "numbers",
+      "name": "The first numbers",
+      "start": -1900,
+      "end": -600
+    },
+    {
+      "id": "greek",
+      "name": "Asking nature why",
+      "start": -600,
+      "end": 500
+    },
+    {
+      "id": "wisdom",
+      "name": "Houses of wisdom",
+      "start": 500,
+      "end": 1450
+    },
+    {
+      "id": "revolution",
+      "name": "The scientific revolution",
+      "start": 1450,
+      "end": 1750
+    },
+    {
+      "id": "measure",
+      "name": "Measuring everything",
+      "start": 1750,
+      "end": 1900
+    },
+    {
+      "id": "atoms",
+      "name": "Atoms, genes, galaxies",
+      "start": 1900,
+      "end": 1960
+    },
+    {
+      "id": "info",
+      "name": "The information age",
+      "start": 1960,
+      "end": 2026
+    }
+  ],
+  "segments": [
+    [
+      -1900,
+      -600,
+      0.4,
+      100,
+      500
+    ],
+    [
+      -600,
+      200,
+      2.4,
+      25,
+      100
+    ],
+    [
+      200,
+      1500,
+      1,
+      50,
+      100
+    ],
+    [
+      1500,
+      1800,
+      6,
+      10,
+      50
+    ],
+    [
+      1800,
+      1900,
+      16,
+      5,
+      25
+    ],
+    [
+      1900,
+      2026,
+      24,
+      1,
+      10
+    ]
+  ],
+  "views": [
+    {
+      "id": "discoveries",
+      "title": "How we found out",
+      "intro": "{n} discoveries, from clay tablets to AI. Each one built on others. Scroll to travel →",
+      "rel": [
+        "built on",
+        "led to"
+      ]
+    }
+  ]
+}

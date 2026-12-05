@@ -1,0 +1,137 @@
+{
+  "order": 5,
+  "kinds": {
+    "painting": {
+      "label": "painting and drawing",
+      "color": "#d81e6a"
+    },
+    "sculpture": {
+      "label": "sculpture and objects",
+      "color": "#b8860b"
+    },
+    "building": {
+      "label": "architecture",
+      "color": "#0a6cff"
+    },
+    "new": {
+      "label": "photography, film, performance",
+      "color": "#5b3df5"
+    }
+  },
+  "eras": [
+    {
+      "id": "caves",
+      "name": "Painting the cave",
+      "start": -45000,
+      "end": -3000
+    },
+    {
+      "id": "kings",
+      "name": "Gods and kings",
+      "start": -3000,
+      "end": 500
+    },
+    {
+      "id": "sacred",
+      "name": "Sacred spaces",
+      "start": 500,
+      "end": 1400
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance",
+      "start": 1400,
+      "end": 1600
+    },
+    {
+      "id": "baroque",
+      "name": "Light and drama",
+      "start": 1600,
+      "end": 1800
+    },
+    {
+      "id": "modern",
+      "name": "The modern eye",
+      "start": 1800,
+      "end": 1900
+    },
+    {
+      "id": "isms",
+      "name": "The -isms",
+      "start": 1900,
+      "end": 1945
+    },
+    {
+      "id": "anything",
+      "name": "Anything can be art",
+      "start": 1945,
+      "end": 2026
+    }
+  ],
+  "segments": [
+    [
+      -45000,
+      -3000,
+      0.03,
+      5000,
+      10000
+    ],
+    [
+      -3000,
+      0,
+      0.35,
+      100,
+      500
+    ],
+    [
+      0,
+      1400,
+      1,
+      50,
+      100
+    ],
+    [
+      1400,
+      1800,
+      6,
+      10,
+      50
+    ],
+    [
+      1800,
+      1900,
+      14,
+      5,
+      25
+    ],
+    [
+      1900,
+      2026,
+      22,
+      1,
+      10
+    ]
+  ],
+  "views": [
+    {
+      "id": "currents",
+      "title": "Movements, from the cave to now",
+      "intro": "{n} currents. Switch to see the pieces. Scroll to travel →",
+      "rel": [
+        "grew from",
+        "led to"
+      ],
+      "one": "current"
+    },
+    {
+      "id": "pieces",
+      "title": "What we made to be looked at",
+      "intro": "{n} works, from a cave in Sulawesi to today. Each one looked at others. Scroll to travel →",
+      "rel": [
+        "drew on",
+        "inspired"
+      ],
+      "one": "piece"
+    }
+  ]
+}

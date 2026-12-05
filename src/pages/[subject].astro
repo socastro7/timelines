@@ -1,0 +1,17 @@
+---
+// /history, /philosophy, /science, /literature, /art: one page per subject file, all drawn by the
+// same component. Adding a subject = a JSON in src/content/subjects and its moments, no new code.
+import type { GetStaticPaths } from "astro";
+import SubjectTimeline from "@/components/timeline/SubjectTimeline";
+import Base from "@/layouts/Base.astro";
+import { getSubject, subjectSlugs } from "@/lib/data";
+
+export const getStaticPaths = (async () => (await subjectSlugs()).map((subject) => ({ params: { subject } }))) satisfies GetStaticPaths;
+
+const subject = await getSubject(Astro.params.subject);
+const first = subject.views[0]!;
+---
+
+<Base title={first.title} description={first.intro.replace("{n}", String(first.items.length)).replace(" Scroll to travel →", "")} from={subject.segments[0]![0]}>
+  <SubjectTimeline client:load subject={subject} />
+</Base>

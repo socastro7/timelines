@@ -1,0 +1,23 @@
+---
+// Four fixed corners, no bar, no background: one word top left (home), the subjects top right
+// (current one underlined; a column on phones, a row from sm up), two links bottom left.
+// mix-blend-difference subtracts the white text from what's underneath, so it reads black on the
+// page and white over anything dark. Plain links: this menu ships no JavaScript.
+import { SUBJECTS, href } from "@/lib/site";
+
+const here = Astro.url.pathname.replace(/\/$/, "") || "/";
+const corner = "label fixed z-50 flex text-white mix-blend-difference";
+const link = "hover:underline hover:underline-offset-4 aria-[current=page]:underline aria-[current=page]:underline-offset-4";
+const current = (path: string) => (href(path).replace(/\/$/, "") || "/") === here ? "page" : undefined;
+---
+
+<nav aria-label="Main">
+  <a href={href("/")} class={`${corner} top-4 left-4 sm:top-5 sm:left-6`}>timelines</a>
+  <div class={`${corner} top-4 right-4 flex-col items-end gap-0.5 sm:top-5 sm:right-6 sm:flex-row sm:gap-5`}>
+    {SUBJECTS.map((s) => <a href={href(s.path)} aria-current={current(s.path)} class={link}>{s.name}</a>)}
+  </div>
+  <div class={`${corner} bottom-4 left-4 gap-5 sm:bottom-5 sm:left-6`}>
+    <a href={href("/about")} aria-current={current("/about")} class={link}>about</a>
+    <a href="https://github.com/socastro7/timelines" class={link}>source</a>
+  </div>
+</nav>

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+
+/*
+  Design tokens. Tailwind v4 generates every utility from @theme: --color-lime gives bg-lime,
+  text-lime, border-lime… Minimal Swiss scientific-tech: ink on paper, hairlines, Helvetica
+  titles, mono labels. Color appears on interaction; lime means "you": selected, under the playhead.
+*/
+@theme {
+  --color-page: #fbfbf8;
+  --color-ink: #151515;
+  --color-lime: #d7ff4f;
+
+  /* Helvetica comes from the visitor's system (licensed, not bundled; Windows falls back to Arial).
+     JetBrains Mono is self-hosted from npm: no request to Google. */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/* Small uppercase mono label: the voice of every tag, tab and caption. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+/* Jumps to an item glide, unless the visitor asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A card rising into place when another item unfolds. */
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

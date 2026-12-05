@@ -1,0 +1,50 @@
+[
+  {
+    "id": "roots",
+    "name": "Roots",
+    "span": "1880–1930",
+    "start": 1880,
+    "end": 1930,
+    "line": "In port cities and farmlands, African, European and local music mix and something new comes out."
+  },
+  {
+    "id": "radio",
+    "name": "Radio and big bands",
+    "span": "1930–1950",
+    "start": 1930,
+    "end": 1950,
+    "line": "Records and radio carry music far from where it was born. Bands get bigger, then smaller and faster."
+  },
+  {
+    "id": "youth",
+    "name": "Youth and electricity",
+    "span": "1950–1970",
+    "start": 1950,
+    "end": 1970,
+    "line": "The electric guitar, the teenager and the 45 rpm single. Every city answers with its own sound."
+  },
+  {
+    "id": "machines",
+    "name": "Machines and the street",
+    "span": "1970–1985",
+    "start": 1970,
+    "end": 1985,
+    "line": "Turntables, synthesizers and amplifiers turned up: music made with machines, in clubs and on corners."
+  },
+  {
+    "id": "clubs",
+    "name": "Clubs and bedrooms",
+    "span": "1985–2000",
+    "start": 1985,
+    "end": 2000,
+    "line": "Cheap drum machines and samplers: you can make a record at home and play it in a club that night."
+  },
+  {
+    "id": "internet",
+    "name": "The internet",
+    "span": "2000–today",
+    "start": 2000,
+    "end": 2025,
+    "line": "A song made in one city can be heard everywhere the same day. Genres travel and mix faster than ever."
+  }
+]

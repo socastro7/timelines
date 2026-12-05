@@ -1,0 +1,141 @@
+{
+  "order": 1,
+  "kinds": {
+    "power": {
+      "label": "power and war",
+      "color": "#6b705c"
+    },
+    "ideas": {
+      "label": "beliefs and ideas",
+      "color": "#5b3df5"
+    },
+    "science": {
+      "label": "science and technology",
+      "color": "#0a6cff"
+    },
+    "rights": {
+      "label": "rights and freedom",
+      "color": "#d81e6a"
+    },
+    "economy": {
+      "label": "trade and work",
+      "color": "#b8860b"
+    },
+    "health": {
+      "label": "health and life",
+      "color": "#00866b"
+    }
+  },
+  "eras": [
+    {
+      "id": "prehistory",
+      "name": "Before writing",
+      "start": -10000,
+      "end": -3200
+    },
+    {
+      "id": "ancient",
+      "name": "The ancient world",
+      "start": -3200,
+      "end": 500
+    },
+    {
+      "id": "middle",
+      "name": "Faiths and empires",
+      "start": 500,
+      "end": 1450
+    },
+    {
+      "id": "connected",
+      "name": "The world connects",
+      "start": 1450,
+      "end": 1750
+    },
+    {
+      "id": "revolutions",
+      "name": "Revolutions",
+      "start": 1750,
+      "end": 1914
+    },
+    {
+      "id": "wars",
+      "name": "World wars",
+      "start": 1914,
+      "end": 1945
+    },
+    {
+      "id": "cold",
+      "name": "Cold War and new nations",
+      "start": 1945,
+      "end": 1991
+    },
+    {
+      "id": "now",
+      "name": "Our time",
+      "start": 1991,
+      "end": 2026
+    }
+  ],
+  "segments": [
+    [
+      -10000,
+      -3000,
+      0.12,
+      500,
+      1000
+    ],
+    [
+      -3000,
+      0,
+      0.5,
+      100,
+      500
+    ],
+    [
+      0,
+      1000,
+      1,
+      50,
+      200
+    ],
+    [
+      1000,
+      1450,
+      2.4,
+      10,
+      50
+    ],
+    [
+      1450,
+      1750,
+      5,
+      10,
+      50
+    ],
+    [
+      1750,
+      1900,
+      12,
+      5,
+      25
+    ],
+    [
+      1900,
+      2026,
+      28,
+      1,
+      10
+    ]
+  ],
+  "views": [
+    {
+      "id": "events",
+      "title": "The world, turning point by turning point",
+      "intro": "{n} moments, from the first farms to today. Scroll to travel →",
+      "rel": [
+        "because of",
+        "led to"
+      ]
+    }
+  ]
+}

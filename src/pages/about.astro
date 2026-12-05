@@ -1,0 +1,28 @@
+---
+import Base from "@/layouts/Base.astro";
+import { SUBJECTS, href } from "@/lib/site";
+---
+
+<Base title="About" description="What these timelines are, how they're made, and how to add to them.">
+  <main class="mx-auto max-w-2xl px-4 pt-28 pb-24 sm:px-6">
+    <p class="label text-ink/50">about</p>
+    <h1 class="mt-2 font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[0.95] font-medium tracking-[-0.04em]">One line of time, many subjects</h1>
+    <div class="mt-6 space-y-4 text-[17px] leading-relaxed">
+      <p>
+        Each page is a horizontal line of time. Scroll down and the line slides sideways under a fixed playhead; whatever sits under it unfolds below: when, where (always a city with its
+        country), what it was, what came before it and what it led to.
+      </p>
+      <p>
+        The lines: {SUBJECTS.map((s, i) => <>{i > 0 && " · "}<a class="underline decoration-dotted underline-offset-[3px] hover:bg-lime" href={href(s.path)}>{s.name}</a></>)}. Philosophy
+        and art can be read as currents or as people and pieces.
+      </p>
+      <p>
+        The texts are short summaries written for this project. Dates marked “c.” are approximate, and some attributions are debated. If you find a mistake, please open an issue.
+      </p>
+      <p>
+        Built with Astro and React. Every item is a Markdown file in <code class="font-mono text-[14px]">src/content</code>, checked at build time; the site is fully static, with no
+        database and no tracking. The music beats are synthesized in the browser, never recorded.
+      </p>
+    </div>
+  </main>
+</Base>

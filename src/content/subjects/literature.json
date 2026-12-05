@@ -1,0 +1,128 @@
+{
+  "order": 4,
+  "kinds": {
+    "mideast": {
+      "label": "Middle East and North Africa",
+      "color": "#b8860b"
+    },
+    "asia": {
+      "label": "South and East Asia",
+      "color": "#d81e6a"
+    },
+    "europe": {
+      "label": "Europe",
+      "color": "#0a6cff"
+    },
+    "latin": {
+      "label": "Latin America",
+      "color": "#c2410c"
+    },
+    "north": {
+      "label": "North America",
+      "color": "#5b3df5"
+    },
+    "africa": {
+      "label": "Sub-Saharan Africa",
+      "color": "#00866b"
+    }
+  },
+  "eras": [
+    {
+      "id": "clay",
+      "name": "Clay and memory",
+      "start": -2400,
+      "end": -800
+    },
+    {
+      "id": "epics",
+      "name": "Epics and the stage",
+      "start": -800,
+      "end": 500
+    },
+    {
+      "id": "courts",
+      "name": "Courts, faiths, travelers",
+      "start": 500,
+      "end": 1450
+    },
+    {
+      "id": "print",
+      "name": "Print and the novel",
+      "start": 1450,
+      "end": 1800
+    },
+    {
+      "id": "novel",
+      "name": "The century of the novel",
+      "start": 1800,
+      "end": 1900
+    },
+    {
+      "id": "breaking",
+      "name": "Breaking the forms",
+      "start": 1900,
+      "end": 1945
+    },
+    {
+      "id": "many",
+      "name": "Many centers",
+      "start": 1945,
+      "end": 2026
+    }
+  ],
+  "segments": [
+    [
+      -2400,
+      -800,
+      0.4,
+      100,
+      500
+    ],
+    [
+      -800,
+      0,
+      2,
+      25,
+      100
+    ],
+    [
+      0,
+      1500,
+      1.4,
+      50,
+      100
+    ],
+    [
+      1500,
+      1800,
+      5,
+      10,
+      50
+    ],
+    [
+      1800,
+      1900,
+      14,
+      5,
+      25
+    ],
+    [
+      1900,
+      2026,
+      20,
+      1,
+      10
+    ]
+  ],
+  "views": [
+    {
+      "id": "writers",
+      "title": "Who wrote the stories that stayed",
+      "intro": "{n} writers (and a few nameless works), from Ur to Seoul. Each one read someone earlier. Scroll to travel →",
+      "rel": [
+        "drew on",
+        "inspired"
+      ]
+    }
+  ]
+}

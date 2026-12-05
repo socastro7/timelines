@@ -1,0 +1,16 @@
+# dependencies: reinstalled with `npm install`, never committed
+node_modules/
+
+# build output and Astro's generated types
+dist/
+.astro/
+
+# environment files and logs
+.env*
+npm-debug.log*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

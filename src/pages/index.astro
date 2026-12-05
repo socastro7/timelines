@@ -1,0 +1,12 @@
+---
+// "/": music, by where each genre was born.
+import MusicTimeline from "@/components/timeline/MusicTimeline";
+import Base from "@/layouts/Base.astro";
+import { getMusic } from "@/lib/data";
+
+const music = await getMusic();
+---
+
+<Base title="Music, by where it was born" description="Scroll through the history of music on one line: where each genre was born, what it grew from, its rhythm, and the artists who carried it." from={1875}>
+  <MusicTimeline client:load music={music} />
+</Base>
