@@ -2,12 +2,12 @@
 
 History on one horizontal line. Scroll down and the line slides sideways under a fixed playhead; whatever sits under it unfolds below: when, where (always a city with its country), what it was, what came before it and what it led to.
 
-Six lines: **music** (genres and artists, with each genre's story and its beat on a tiny synthesized drum machine), **history**, **philosophy** (currents / philosophers), **science**, **literature** (writers) and **art** (currents / pieces).
+Six lines: **music** (genres and artists, with each genre's story and its beat on a tiny synthesized drum machine), **history**, **philosophy** (currents / philosophers), **science**, **literature** (currents / writers / classics) and **art** (currents).
 
 ## Stack
 
 - [Astro](https://astro.build): fully static, one HTML page per line, no server, no database.
-- React for the one interactive part, the timeline (an Astro island). The corner menu, the about page and the loader ship as HTML plus a 0.5 KB script.
+- React for the one interactive part, the timeline (an Astro island). The corner menu and the loader ship as HTML plus a 0.5 KB script.
 - Tailwind CSS 4, with the design tokens in `src/styles/global.css`.
 - Web Audio API for the beats: every sound is synthesized in the browser, nothing is recorded.
 
@@ -62,7 +62,7 @@ npm run build    # type-check (astro check) and build to dist/
 npm run lint
 ```
 
-Requires Node 22 or later.
+Requires Node 22.23.4 or later.
 
 ## A note on the texts
 

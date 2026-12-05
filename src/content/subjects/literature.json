@@ -1,5 +1,6 @@
 {
   "order": 4,
+  "description": "Literature on one line: currents, writers and a few classics, from Uruk to today.",
   "kinds": {
     "mideast": {
       "label": "Middle East and North Africa",
@@ -116,13 +117,28 @@
   ],
   "views": [
     {
+      "id": "currents",
+      "rel": [
+        "grew from",
+        "led to"
+      ],
+      "one": "current"
+    },
+    {
       "id": "writers",
-      "title": "Who wrote the stories that stayed",
-      "intro": "{n} writers (and a few nameless works), from Ur to Seoul. Each one read someone earlier. Scroll to travel →",
       "rel": [
         "drew on",
         "inspired"
-      ]
+      ],
+      "one": "writer"
+    },
+    {
+      "id": "classics",
+      "rel": [
+        "answers",
+        "answered by"
+      ],
+      "one": "classic"
     }
   ]
 }

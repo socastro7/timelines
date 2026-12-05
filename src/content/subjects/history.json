@@ -1,5 +1,6 @@
 {
   "order": 1,
+  "description": "World history on one line: where each turning point happened, what caused it and what it led to.",
   "kinds": {
     "power": {
       "label": "power and war",
@@ -130,8 +131,6 @@
   "views": [
     {
       "id": "events",
-      "title": "The world, turning point by turning point",
-      "intro": "{n} moments, from the first farms to today. Scroll to travel →",
       "rel": [
         "because of",
         "led to"

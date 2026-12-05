@@ -6,7 +6,6 @@ subtitle: "monks of Ireland and Britain"
 city: "Lindisfarne"
 country: "United Kingdom"
 kind: "painting"
-members: ["kells"]
 ---
 
 Gospels covered in knots, spirals and animals, made in island monasteries.

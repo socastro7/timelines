@@ -1,5 +1,6 @@
 {
   "order": 5,
+  "description": "Art on one line: movements from the cave to now, where each began and what it led to.",
   "kinds": {
     "painting": {
       "label": "painting and drawing",
@@ -115,23 +116,10 @@
   "views": [
     {
       "id": "currents",
-      "title": "Movements, from the cave to now",
-      "intro": "{n} currents. Switch to see the pieces. Scroll to travel →",
       "rel": [
         "grew from",
         "led to"
-      ],
-      "one": "current"
-    },
-    {
-      "id": "pieces",
-      "title": "What we made to be looked at",
-      "intro": "{n} works, from a cave in Sulawesi to today. Each one looked at others. Scroll to travel →",
-      "rel": [
-        "drew on",
-        "inspired"
-      ],
-      "one": "piece"
+      ]
     }
   ]
 }

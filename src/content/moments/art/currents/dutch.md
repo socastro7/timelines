@@ -7,7 +7,6 @@ city: "Amsterdam"
 country: "Netherlands"
 kind: "painting"
 causes: ["northern","baroque"]
-members: ["night-watch","vermeer"]
 ---
 
 A merchant republic buys paintings: portraits, interiors, still lifes, quiet light.

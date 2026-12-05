@@ -7,7 +7,6 @@ city: "Paris"
 country: "France"
 kind: "sculpture"
 causes: ["performance"]
-members: ["anatsui","sunflower","bilbao"]
 ---
 
 From the 1989 show ‘Magiciens de la terre’ on, the art world stops being only Paris and New York.

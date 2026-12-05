@@ -7,7 +7,6 @@ city: "Madrid"
 country: "Spain"
 kind: "painting"
 causes: ["baroque"]
-members: ["third-may"]
 ---
 
 Feeling over rules: storms, ruins, nightmares, war seen by its victims.

@@ -7,7 +7,6 @@ city: "Siem Reap"
 country: "Cambodia"
 kind: "building"
 causes: ["buddhist"]
-members: ["angkor"]
 ---
 
 Temple-mountains of stone covered in carved stories and dancers.

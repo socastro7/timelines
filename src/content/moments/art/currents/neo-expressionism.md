@@ -7,7 +7,6 @@ city: "New York"
 country: "United States"
 kind: "painting"
 causes: ["abstract-expressionism","pop"]
-members: ["basquiat"]
 ---
 
 Painting comes back: raw, figurative, loud.

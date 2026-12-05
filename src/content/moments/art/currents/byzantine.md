@@ -7,7 +7,6 @@ city: "Istanbul"
 country: "Turkey"
 kind: "building"
 causes: ["roman"]
-members: ["hagia-sophia"]
 ---
 
 Gold mosaics and icons: flat, glowing figures meant to open a window to heaven.

@@ -17,7 +17,7 @@ export async function subjectSlugs() {
 
 export async function getSubject(slug: string): Promise<Subject> {
   const entry = (await getCollection("subjects")).find((s) => s.id === slug) ?? fail(`no subject "${slug}"`);
-  const { kinds, eras, segments, views } = entry.data;
+  const { description, kinds, eras, segments, views } = entry.data;
   const all = await getCollection("moments", (m) => m.id.startsWith(`${slug}/`));
 
   const built = views.map((v) => ({
@@ -29,20 +29,30 @@ export async function getSubject(slug: string): Promise<Subject> {
     ),
   }));
 
-  // Every kind, cause and member must exist.
-  built.forEach((v, i) => {
+  // Every kind and cause must exist in its own view; every member in another view. Ids are unique
+  // across a subject's views, so a member id points at exactly one item.
+  const owner = new Map<string, string>();
+  for (const v of built)
+    for (const m of v.items) {
+      const prev = owner.get(m.id);
+      if (prev) fail(`${slug}: id "${m.id}" is in both ${prev} and ${v.id}`);
+      owner.set(m.id, v.id);
+    }
+  for (const v of built) {
+    if (!v.items.length) fail(`${slug}/${v.id}: no moments`);
     const here = new Set(v.items.map((m) => m.id));
-    const other = new Set(built[1 - i]?.items.map((m) => m.id) ?? []);
     for (const m of v.items) {
       const where = `${slug}/${v.id}/${m.id}`;
       if (!kinds[m.kind]) fail(`${where}: unknown kind "${m.kind}"`);
       for (const c of m.causes) if (!here.has(c)) fail(`${where}: cause "${c}" not found`);
-      for (const c of m.members) if (!other.has(c)) fail(`${where}: member "${c}" not found in the other view`);
+      for (const c of m.members) {
+        const home = owner.get(c);
+        if (!home || home === v.id) fail(`${where}: member "${c}" not found in another view`);
+      }
     }
-    if (!v.items.length) fail(`${slug}/${v.id}: no moments`);
-  });
+  }
 
-  return { slug, kinds, eras, segments, views: built };
+  return { slug, description, kinds, eras, segments, views: built };
 }
 
 export async function getMusic(): Promise<Music> {

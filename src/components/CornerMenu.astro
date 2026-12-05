@@ -1,6 +1,7 @@
 ---
-// Four fixed corners, no bar, no background: one word top left (home), the subjects top right
-// (current one underlined; a column on phones, a row from sm up), two links bottom left.
+// Fixed corners, no bar, no background: the TL mark top left (home), the subjects top right
+// (current one underlined; a column on phones, a row from sm up), the credit bottom left. The mark is a T leaning on an L
+// whose foot runs on as the line; the lime joint sits outside the blend so it stays lime.
 // mix-blend-difference subtracts the white text from what's underneath, so it reads black on the
 // page and white over anything dark. Plain links: this menu ships no JavaScript.
 import { SUBJECTS, href } from "@/lib/site";
@@ -12,12 +13,16 @@ const current = (path: string) => (href(path).replace(/\/$/, "") || "/") === her
 ---
 
 <nav aria-label="Main">
-  <a href={href("/")} class={`${corner} top-4 left-4 sm:top-5 sm:left-6`}>timelines</a>
+  <a href={href("/")} aria-label="timelines, home" class={`${corner} top-4 left-4 sm:top-5 sm:left-6`}>
+    <svg viewBox="0 0 290 110" class="h-5 w-auto sm:h-6" fill="currentColor" aria-hidden="true">
+      <path d="M0 0h92v110H80V12H46v98H34V12H0zM80 98h210v12H80z" />
+    </svg>
+  </a>
+  <span aria-hidden="true" class="pointer-events-none fixed flex top-4 left-4 z-50 sm:top-5 sm:left-6">
+    <svg viewBox="0 0 290 110" class="h-5 w-auto sm:h-6"><rect x="80" width="12" height="12" fill="var(--color-lime)" /></svg>
+  </span>
   <div class={`${corner} top-4 right-4 flex-col items-end gap-0.5 sm:top-5 sm:right-6 sm:flex-row sm:gap-5`}>
     {SUBJECTS.map((s) => <a href={href(s.path)} aria-current={current(s.path)} class={link}>{s.name}</a>)}
   </div>
-  <div class={`${corner} bottom-4 left-4 gap-5 sm:bottom-5 sm:left-6`}>
-    <a href={href("/about")} aria-current={current("/about")} class={link}>about</a>
-    <a href="https://github.com/socastro7/timelines" class={link}>source</a>
-  </div>
+  <p class="pointer-events-none fixed bottom-4 left-4 z-50 text-[11px] text-ink/35 sm:bottom-5 sm:left-6">developed by Sofía Murphy</p>
 </nav>

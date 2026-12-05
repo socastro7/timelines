@@ -5,13 +5,14 @@ import Loader from "@/components/Loader.astro";
 import "@/styles/global.css";
 
 interface Props {
+  /** the subject ("music", "history"…): the tab title and the page's (visually hidden) heading */
   title: string;
   description: string;
   /** the first year of the line, for the loader; leave out on pages without a timeline */
   from?: number;
 }
 const { title, description, from } = Astro.props;
-const fullTitle = title === "timelines" ? title : `${title} · timelines`;
+const fullTitle = `${title} · timelines`;
 ---
 
 <!doctype html>
@@ -28,6 +29,7 @@ const fullTitle = title === "timelines" ? title : `${title} · timelines`;
   </head>
   <body class="min-h-dvh font-sans text-ink">
     {from !== undefined && <Loader from={from} />}
+    <h1 class="sr-only">{title}, on one line</h1>
     <CornerMenu />
     <slot />
   </body>

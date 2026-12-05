@@ -7,7 +7,6 @@ city: "Munich"
 country: "Germany"
 kind: "painting"
 causes: ["post-impressionism"]
-members: ["kandinsky"]
 ---
 
 Painting that shows nothing but color, line and form, like music.

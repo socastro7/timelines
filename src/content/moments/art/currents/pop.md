@@ -7,7 +7,6 @@ city: "London"
 country: "United Kingdom"
 kind: "painting"
 causes: ["dada"]
-members: ["warhol"]
 ---
 
 Ads, comics, supermarkets and celebrities, as the subject and the style.

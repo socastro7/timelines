@@ -7,7 +7,6 @@ city: "Mexico City"
 country: "Mexico"
 kind: "painting"
 causes: ["renaissance"]
-members: ["muralism","two-fridas"]
 ---
 
 Public walls for the history and people of Mexico after the Revolution.

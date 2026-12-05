@@ -22,6 +22,7 @@ const subjects = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/subjects" }),
   schema: z.object({
     order: z.number(),
+    description: z.string(), // the page's meta description
     kinds: z.record(z.string(), kind),
     eras: z.array(era).min(1),
     segments: z.array(segment).min(1),
@@ -29,14 +30,12 @@ const subjects = defineCollection({
       .array(
         z.object({
           id: z.string(),
-          title: z.string(),
-          intro: z.string(), // "{n}" becomes the number of moments
           rel: z.tuple([z.string(), z.string()]), // how links read: [earlier → this, this → later]
-          one: z.string().optional(), // how one item is named on the other view's cards
+          one: z.string().optional(), // how one item is named on other views' cards
         }),
       )
       .min(1)
-      .max(2),
+      .max(4),
   }),
 });
 

@@ -7,7 +7,6 @@ city: "Saint-Denis"
 country: "France"
 kind: "building"
 causes: ["roman"]
-members: ["chartres"]
 ---
 
 Pointed arches and flying buttresses: walls become windows of colored light.

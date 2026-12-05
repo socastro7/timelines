@@ -7,7 +7,6 @@ city: "Paris"
 country: "France"
 kind: "painting"
 causes: ["impressionism"]
-members: ["starry-night","cezanne"]
 ---
 
 Beyond light: structure (Cézanne), emotion (Van Gogh), symbols (Gauguin).

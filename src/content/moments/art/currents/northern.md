@@ -7,7 +7,6 @@ city: "Bruges"
 country: "Belgium"
 kind: "painting"
 causes: ["gothic"]
-members: ["van-eyck","bosch"]
 ---
 
 Oil paint and microscopic detail; everyday life and wild visions.

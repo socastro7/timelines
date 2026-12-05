@@ -6,7 +6,6 @@ subtitle: "Neolithic builders"
 city: "Carnac"
 country: "France"
 kind: "building"
-members: ["stonehenge"]
 ---
 
 Giant raised stones, often aligned with the Sun: the first monuments.

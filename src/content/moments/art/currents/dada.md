@@ -7,7 +7,6 @@ city: "Zurich"
 country: "Switzerland"
 kind: "sculpture"
 causes: ["cubism"]
-members: ["fountain"]
 ---
 
 Against the logic that led to the war: nonsense poems, collage, everyday objects as art.

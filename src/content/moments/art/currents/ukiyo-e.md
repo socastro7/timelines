@@ -6,7 +6,6 @@ subtitle: "Moronobu, Utamaro, Hokusai, Hiroshige"
 city: "Edo (Tokyo)"
 country: "Japan"
 kind: "painting"
-members: ["great-wave"]
 ---
 
 ‘Pictures of the floating world’: cheap woodblock prints of actors, beauties and landscapes.

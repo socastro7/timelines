@@ -7,7 +7,6 @@ city: "Athens"
 country: "Greece"
 kind: "sculpture"
 causes: ["egyptian"]
-members: ["parthenon"]
 ---
 
 The ideal human body in balance, and buildings of perfect proportion. Copied for 2,000 years.

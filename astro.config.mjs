@@ -6,5 +6,7 @@ import { defineConfig } from "astro/config";
 // Fully static: every page is built once from the files in src/content. No server, no database.
 export default defineConfig({
   integrations: [react()],
+  // Menu links start loading on hover, so switching subjects feels instant.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   vite: { plugins: [tailwindcss()] },
 });

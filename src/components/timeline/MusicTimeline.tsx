@@ -4,10 +4,10 @@
 // A genre's card has three layers, one at a time so it never gets crowded: overview (what, where,
 // family), story (before / born / after) and the beat (its rhythm on a tiny drum machine).
 // Switching between genres and artists keeps your place in time ("who was around in 1970?").
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { Artist, Genre, Music, Segment } from "@/lib/types";
 import BeatPlayer from "./Beat";
-import { Arcs, Axis, Brackets, FROM, Head, Links, Marks, Playhead, Stage, Switch, Title, TO, Unfold, nearest, useArrowKeys, useLine, useScrollLine, useViewport } from "./core";
+import { Arcs, Axis, Brackets, FROM, Head, Links, Marks, Hint, Playhead, Stage, Switch, TO, Unfold, nearest, useArrowKeys, useLine, useScrollLine, useViewport } from "./core";
 
 // One even scale: 1875 (a little before the first genre) to today, 42px a year, a label per decade.
 const SEGMENTS: Segment[] = [[1875, 2026, 42, 1, 10]];
@@ -19,6 +19,7 @@ type Mode = (typeof MODES)[number]["id"];
 type Layer = "overview" | "story" | "beat";
 type Item = Genre | Artist;
 const isArtist = (i: Item): i is Artist => "genre" in i;
+const lime = () => "var(--color-lime)";
 
 export default function MusicTimeline({ music }: { music: Music }) {
   const { waves, genres, artists } = music;
@@ -41,16 +42,24 @@ export default function MusicTimeline({ music }: { music: Music }) {
   const wave = year < waves[0]!.start ? waves[0]! : (waves.find((w) => year >= w.start && year < w.end) ?? waves[waves.length - 1]!);
   const active = nearest(items, pos, scale.X, picked);
 
-  // Relatives of the active item, each with its arc's color.
-  const rel: { it: Item; color: string }[] = isArtist(active)
-    ? artists.filter((a) => a.genre === active.genre && a.id !== active.id).map((it) => ({ it, color: FROM }))
-    : [...active.from.flatMap((id) => genreById.get(id) ?? []).map((it) => ({ it, color: FROM })), ...(children.get(active.id) ?? []).map((it) => ({ it, color: TO }))];
-  const colors = new Map(rel.map((r) => [r.it.id, r.color]));
+  // Relatives of the active item, each with its arc's color. Only recomputed when the active item
+  // changes, so the marks (memoized) skip the re-renders that scrolling causes.
+  const rel = useMemo(
+    (): { it: Item; color: string }[] =>
+      isArtist(active)
+        ? artists.filter((a) => a.genre === active.genre && a.id !== active.id).map((it) => ({ it, color: FROM }))
+        : [...active.from.flatMap((id) => genreById.get(id) ?? []).map((it) => ({ it, color: FROM })), ...(children.get(active.id) ?? []).map((it) => ({ it, color: TO }))],
+    [active, artists, genreById, children],
+  );
+  const colors = useMemo(() => new Map(rel.map((r) => [r.it.id, r.color])), [rel]);
 
-  const go = (it: Item) => {
-    setPicked(it.id);
-    scrollToPx(scale.X(it.year));
-  };
+  const go = useCallback(
+    (it: Item) => {
+      setPicked(it.id);
+      scrollToPx(scale.X(it.year));
+    },
+    [scale, scrollToPx],
+  );
   const toGenre = (g: Genre) => {
     setMode("genres");
     go(g);
@@ -73,7 +82,7 @@ export default function MusicTimeline({ music }: { music: Music }) {
               setPicked(null); // stay at the same year; the nearest item of the other list unfolds
             }}
           />
-          <Title label="timeline · music" title="Music, by where it was born" intro="Scroll to travel in time →" visible={year < 1890} />
+          <Hint visible={pos < 120} />
           <Playhead top={top} axis={axis}>
             {year} <span className="text-ink/60">· {wave.name}</span>
           </Playhead>
@@ -99,7 +108,7 @@ export default function MusicTimeline({ music }: { music: Music }) {
       <Brackets eras={waves} X={scale.X} top={top} />
       <Axis segments={SEGMENTS} X={scale.X} axis={axis} />
       <Arcs links={rel.map(({ it, color }) => ({ id: it.id, color, from: scale.X(it.year), to: scale.X(active.year) }))} axis={axis} total={scale.total} />
-      <Marks items={items} lanes={lanes} X={scale.X} axis={axis} activeId={active.id} colors={colors} fill={() => "var(--color-lime)"} onPick={go} />
+      <Marks items={items} lanes={lanes} X={scale.X} axis={axis} activeId={active.id} colors={colors} fill={lime} onPick={go} />
     </Stage>
   );
 }

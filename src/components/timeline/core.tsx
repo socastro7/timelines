@@ -6,7 +6,7 @@
 // sticky box fills the screen; as you scroll through the section, the line moves left by the same
 // number of pixels. The transform is written straight to the element, so scrolling never
 // re-renders React by itself; state only changes every few pixels (`pos`).
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Era, Segment } from "@/lib/types";
 import { fmtYear } from "@/lib/years";
 
@@ -103,10 +103,11 @@ export function useScrollLine(total: number, step = 8) {
     dispatchEvent(new Event("line:ready"));
   }, []);
 
-  const scrollToPx = (px: number) => {
+  // Stable, so the memoized marks don't re-render when the position changes.
+  const scrollToPx = useCallback((px: number) => {
     const s = section.current;
     if (s) scrollTo({ top: s.offsetTop + px });
-  };
+  }, []);
   return { section, track, pos, scrollToPx };
 }
 
@@ -244,8 +245,12 @@ export function Arcs({ links, axis, total }: { links: { id: string; from: number
   );
 }
 
-/** Items on the line: a dot, a thin stem, the name at its lane's height. */
-export function Marks<T extends { id: string; year: number; name: string }>({
+/**
+ * Items on the line: a dot, a thin stem, the name at its lane's height. Memoized: scrolling changes
+ * the position every few pixels, but the marks only change when the active item does (callers
+ * pass stable `colors`, `fill` and `onPick`).
+ */
+export const Marks = memo(function Marks<T extends { id: string; year: number; name: string }>({
   items,
   lanes,
   X,
@@ -289,7 +294,16 @@ export function Marks<T extends { id: string; year: number; name: string }>({
       </div>
     );
   });
-}
+}) as <T extends { id: string; year: number; name: string }>(props: {
+  items: T[];
+  lanes: Record<string, number>;
+  X: (y: number) => number;
+  axis: number;
+  activeId: string;
+  colors: Map<string, string>;
+  fill: (it: T) => string;
+  onPick: (it: T) => void;
+}) => ReactNode;
 
 /** Fixed in the middle; the line slides under it. */
 export function Playhead({ top, axis, children }: { top: number; axis: number; children: ReactNode }) {
@@ -300,21 +314,19 @@ export function Playhead({ top, axis, children }: { top: number; axis: number; c
   );
 }
 
-/** Title block: fades once you start traveling (hidden on phones, where the playhead needs room). */
-export function Title({ label, title, intro, visible }: { label: string; title: string; intro: string; visible: boolean }) {
+/** The one line of help at the start; fades once you start traveling (hidden on phones, where the switch sits). */
+export function Hint({ visible }: { visible: boolean }) {
   return (
-    <div className="pointer-events-none absolute top-14 left-4 z-10 hidden transition-opacity duration-500 sm:top-16 sm:left-6 sm:block" style={{ opacity: visible ? 1 : 0 }}>
-      <p className="label text-ink/50">{label}</p>
-      <h1 className="mt-2 max-w-[21rem] font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[0.95] font-medium tracking-[-0.04em]">{title}</h1>
-      <p className="mt-2 max-w-[21rem] text-sm text-ink/60">{intro}</p>
-    </div>
+    <p className="pointer-events-none absolute top-24 left-6 z-10 hidden text-sm text-ink/60 transition-opacity duration-500 sm:block" style={{ opacity: visible ? 1 : 0 }}>
+      Scroll to travel in time →
+    </p>
   );
 }
 
-/** Two views of the same span (genres / artists, currents / philosophers): top center. */
+/** Views of the same span (genres / artists, currents / writers / classics): top center. */
 export function Switch<V extends string>({ options, value, onChange }: { options: { id: V; label: string }[]; value: V; onChange: (v: V) => void }) {
   return (
-    <div className="label absolute top-12 left-1/2 z-20 flex -translate-x-1/2 gap-4 whitespace-nowrap sm:top-14" role="group" aria-label="Show on the line">
+    <div className="label absolute top-12 left-4 z-20 flex gap-4 whitespace-nowrap sm:top-14 sm:left-1/2 sm:-translate-x-1/2" role="group" aria-label="Show on the line">
       {options.map((o) => (
         <button
           key={o.id}

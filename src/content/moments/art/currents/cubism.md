@@ -7,7 +7,6 @@ city: "Paris"
 country: "France"
 kind: "painting"
 causes: ["post-impressionism","west-african"]
-members: ["demoiselles","guernica"]
 ---
 
 Show an object from many sides at once, broken into planes.

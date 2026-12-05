@@ -7,7 +7,6 @@ city: "Rome"
 country: "Italy"
 kind: "painting"
 causes: ["renaissance"]
-members: ["caravaggio","meninas"]
 ---
 
 Drama, movement and violent light and shadow, to move the viewer.

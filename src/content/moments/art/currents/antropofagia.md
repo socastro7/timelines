@@ -7,7 +7,6 @@ city: "São Paulo"
 country: "Brazil"
 kind: "painting"
 causes: ["cubism"]
-members: ["abaporu"]
 ---
 
 The Modern Art Week of 1922, then the ‘Cannibal Manifesto’: devour Europe and make something Brazilian.

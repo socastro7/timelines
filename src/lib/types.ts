@@ -23,8 +23,6 @@ export type Moment = {
 /** One view of a subject: its moments and how its links read. */
 export type View = {
   id: string;
-  title: string;
-  intro: string;
   rel: [string, string];
   one?: string | undefined;
   items: Moment[];
@@ -32,10 +30,11 @@ export type View = {
 
 export type Subject = {
   slug: string;
+  description: string;
   kinds: Record<string, Kind>;
   eras: Era[];
   segments: Segment[];
-  views: View[]; // one, or two that share the scale (e.g. currents / philosophers)
+  views: View[]; // one or more that share the scale (e.g. currents / writers / classics)
 };
 
 export type Voice = "kick" | "snare" | "clap" | "hat" | "wood" | "bass" | "chord";

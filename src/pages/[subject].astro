@@ -9,9 +9,8 @@ import { getSubject, subjectSlugs } from "@/lib/data";
 export const getStaticPaths = (async () => (await subjectSlugs()).map((subject) => ({ params: { subject } }))) satisfies GetStaticPaths;
 
 const subject = await getSubject(Astro.params.subject);
-const first = subject.views[0]!;
 ---
 
-<Base title={first.title} description={first.intro.replace("{n}", String(first.items.length)).replace(" Scroll to travel →", "")} from={subject.segments[0]![0]}>
+<Base title={subject.slug} description={subject.description} from={subject.segments[0]![0]}>
   <SubjectTimeline client:load subject={subject} />
 </Base>

@@ -7,7 +7,6 @@ city: "Rome"
 country: "Italy"
 kind: "building"
 causes: ["classical"]
-members: ["pantheon"]
 ---
 
 Greek forms plus concrete, arches and domes; and portraits that show real, wrinkled faces.

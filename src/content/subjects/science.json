@@ -1,5 +1,6 @@
 {
   "order": 3,
+  "description": "Science on one line: discoveries, where they were made, what they built on and what they led to.",
   "kinds": {
     "math": {
       "label": "mathematics",
@@ -113,8 +114,6 @@
   "views": [
     {
       "id": "discoveries",
-      "title": "How we found out",
-      "intro": "{n} discoveries, from clay tablets to AI. Each one built on others. Scroll to travel →",
       "rel": [
         "built on",
         "led to"

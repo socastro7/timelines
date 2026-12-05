@@ -1,5 +1,6 @@
 {
   "order": 2,
+  "description": "Philosophy on one line: currents and philosophers, where each idea was born and who answered it.",
   "kinds": {
     "greek": {
       "label": "Greece and Rome",
@@ -114,8 +115,6 @@
   "views": [
     {
       "id": "currents",
-      "title": "Ways of thinking, and where they came from",
-      "intro": "{n} currents, from Miletus to today. Switch to see the philosophers. Scroll to travel →",
       "rel": [
         "grew from",
         "led to"
@@ -124,8 +123,6 @@
     },
     {
       "id": "philosophers",
-      "title": "Who thought what, and who answered",
-      "intro": "{n} thinkers, from Miletus to today. Each one drew on someone earlier. Scroll to travel →",
       "rel": [
         "drew on",
         "inspired"
