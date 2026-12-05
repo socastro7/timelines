@@ -1,5 +1,7 @@
 # timelines
 
+Live at **https://socastro7.github.io/timelines/**
+
 History on one horizontal line. Scroll down and the line slides sideways under a fixed playhead; whatever sits under it unfolds below: when, where (always a city with its country), what it was, what came before it and what it led to.
 
 Six lines: **music** (genres and artists, with each genre's story and its beat on a tiny synthesized drum machine), **history**, **philosophy** (currents / philosophers), **science**, **literature** (currents / writers / classics) and **art** (currents).
@@ -62,7 +64,7 @@ npm run build    # type-check (astro check) and build to dist/
 npm run lint
 ```
 
-Requires Node 22.23.4 or later.
+Requires Node 22.23.4 or later. Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`.
 
 ## A note on the texts
 
